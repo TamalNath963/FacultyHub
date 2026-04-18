@@ -26,6 +26,9 @@
 
 <div align="center">
 
+### 🔐 Login & Signup
+![Login Page](screenshots/facultyhub.png)
+
 ### 🏠 Dashboard
 ![Dashboard](screenshots/dashboard.png)
 
