@@ -301,7 +301,7 @@ export default function ReportsPage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
                   <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                     {r.profilePhoto ? (
-                      <img src={`http://127.0.0.1:5000/uploads/${r.profilePhoto}`} alt={r.facultyName}
+                      <img src={`https://facultyhub-backend-20qi.onrender.com/uploads/${r.profilePhoto}`} alt={r.facultyName}
                         style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--border)', flexShrink: 0 }} />
                     ) : (
                       <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(79,142,247,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: 'var(--accent)', flexShrink: 0 }}>
@@ -463,7 +463,7 @@ export default function ReportsPage() {
                     {i===0?'🥇':i===1?'🥈':i===2?'🥉':`#${i+1}`}
                   </div>
                   {f.profilePhoto ? (
-                    <img src={`http://127.0.0.1:5000/uploads/${f.profilePhoto}`} alt={f.name} style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--border)', flexShrink: 0 }} />
+                    <img src={`https://facultyhub-backend-20qi.onrender.com/uploads/${f.profilePhoto}`} alt={f.name} style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--border)', flexShrink: 0 }} />
                   ) : (
                     <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(79,142,247,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: 'var(--accent)', flexShrink: 0 }}>{ini(f.name)}</div>
                   )}
@@ -493,7 +493,7 @@ export default function ReportsPage() {
               <div className="card">
                 <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginBottom: 16 }}>
                   {selectedFaculty.faculty?.profilePhoto ? (
-                    <img src={`http://127.0.0.1:5000/uploads/${selectedFaculty.faculty.profilePhoto}`} style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover', border: '3px solid var(--accent)', flexShrink: 0 }} />
+                    <img src={`https://facultyhub-backend-20qi.onrender.com/uploads/${selectedFaculty.faculty.profilePhoto}`} style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover', border: '3px solid var(--accent)', flexShrink: 0 }} />
                   ) : (
                     <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(79,142,247,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '1.4rem', color: 'var(--accent)', flexShrink: 0 }}>{ini(selectedFaculty.faculty?.name)}</div>
                   )}

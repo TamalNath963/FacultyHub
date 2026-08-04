@@ -139,7 +139,7 @@ export default function AdminDashboard() {
                       onMouseEnter={e => e.currentTarget.style.background = 'var(--surface3)'}
                       onMouseLeave={e => e.currentTarget.style.background = 'var(--surface2)'}>
                       {r.profilePhoto ? (
-                        <img src={`http://127.0.0.1:5000/uploads/${r.profilePhoto}`} alt={r.facultyName}
+                        <img src={`https://facultyhub-backend-20qi.onrender.com/uploads/${r.profilePhoto}`} alt={r.facultyName}
                           style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--border)', flexShrink: 0 }} />
                       ) : (
                         <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'rgba(79,142,247,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '.82rem', color: 'var(--accent)', flexShrink: 0 }}>
@@ -212,7 +212,7 @@ export default function AdminDashboard() {
                     {i===0?'🥇':i===1?'🥈':i===2?'🥉':`#${i+1}`}
                   </div>
                   {f.profilePhoto ? (
-                    <img src={`http://127.0.0.1:5000/uploads/${f.profilePhoto}`} alt={f.name} style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--border)', flexShrink: 0 }} />
+                    <img src={`https://facultyhub-backend-20qi.onrender.com/uploads/${f.profilePhoto}`} alt={f.name} style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--border)', flexShrink: 0 }} />
                   ) : (
                     <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(79,142,247,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: 'var(--accent)', flexShrink: 0 }}>{ini(f.name)}</div>
                   )}

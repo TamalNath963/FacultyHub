@@ -61,7 +61,7 @@ export default function FacultyMyProfile() {
               status: existing.status || 'Active',
             });
             if (existing.profilePhoto) {
-              setPhotoPreview(`http://127.0.0.1:5000/uploads/${existing.profilePhoto}`);
+              setPhotoPreview(`https://facultyhub-backend-20qi.onrender.com/uploads/${existing.profilePhoto}`);
             }
           }
         }

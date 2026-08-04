@@ -16,7 +16,7 @@ export default function StudentProfile() {
   const [loading, setLoading] = useState(false);
   const [photoFile, setPhotoFile] = useState(null);
   const [photoPreview, setPhotoPreview] = useState(
-    user?.profilePhoto ? `http://127.0.0.1:5000/uploads/${user.profilePhoto}` : null
+    user?.profilePhoto ? `https://facultyhub-backend-20qi.onrender.com/uploads/${user.profilePhoto}` : null
   );
   const [activeTab, setActiveTab] = useState('profile');
   const [form, setForm] = useState({
@@ -33,7 +33,7 @@ export default function StudentProfile() {
   // Keep preview in sync if user profilePhoto changes
   useEffect(() => {
     if (user?.profilePhoto) {
-      setPhotoPreview(`http://127.0.0.1:5000/uploads/${user.profilePhoto}`);
+      setPhotoPreview(`https://facultyhub-backend-20qi.onrender.com/uploads/${user.profilePhoto}`);
     }
   }, [user?.profilePhoto]);
 

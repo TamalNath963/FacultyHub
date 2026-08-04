@@ -10,7 +10,15 @@ const path = require('path');
 dotenv.config();
 const app = express();
 
-app.use(cors({ origin: '*' }));
+app.use(cors({
+  origin: [
+    'http://localhost:3000',
+    'https://facultyhub-backend-20qi.onrender.com',
+    /\.vercel\.app$/,
+  ],
+  credentials: true
+}));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));

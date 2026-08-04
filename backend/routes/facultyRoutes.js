@@ -110,19 +110,20 @@ router.post('/:id/photo', upload.single('photo'), async (req, res) => {
       return res.status(400).json({ success: false, message: 'No file uploaded.' });
 
     const faculty = await Faculty.findById(req.params.id);
-    if (!faculty) return res.status(404).json({ success: false, message: 'Faculty not found.' });
+    if (!faculty)
+      return res.status(404).json({ success: false, message: 'Faculty not found.' });
 
-    // Delete old photo if exists
-    if (faculty.profilePhoto) {
-      const oldPath = path.join(__dirname, '../uploads', faculty.profilePhoto);
-      if (fs.existsSync(oldPath)) fs.unlinkSync(oldPath);
-    }
+    // Cloudinary gives full URL directly
+    faculty.profilePhoto = req.file.path;
+    // req.file.path = full Cloudinary URL
+    // example: https://res.cloudinary.com/yourcloud/image/upload/v123/facultyhub/abc.jpg
 
-    faculty.profilePhoto = req.file.filename;
     await faculty.save();
     res.json({
-      success: true, message: 'Photo uploaded successfully.',
-      photoUrl: `/uploads/${req.file.filename}`, data: faculty,
+      success: true,
+      message: 'Photo uploaded successfully.',
+      photoUrl: req.file.path,
+      data: faculty,
     });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });

@@ -4,7 +4,7 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const { protect, adminOnly } = require('../middleware/auth');
 const upload = require('../middleware/upload');
-
+const userUpload = upload; // use same Cloudinary upload
 const generateToken = (id) => jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
 // POST /api/auth/register
@@ -95,21 +95,24 @@ router.put('/change-password', protect, async (req, res) => {
 });
 
 // POST /api/auth/upload-photo  ← NEW: saves photo to User model
-router.post('/upload-photo', protect, upload.single('photo'), async (req, res) => {
+router.post('/upload-photo', protect, userUpload.single('photo'), async (req, res) => {
   try {
-    if (!req.file) return res.status(400).json({ success: false, message: 'No file uploaded.' });
+    if (!req.file)
+      return res.status(400).json({ success: false, message: 'No file uploaded.' });
 
-    const user = await User.findByIdAndUpdate(
-      req.user._id,
-      { profilePhoto: req.file.filename },
-      { new: true }
-    ).select('-password');
+    const user = await User.findById(req.user._id);
+    if (!user)
+      return res.status(404).json({ success: false, message: 'User not found.' });
+
+    // Save full Cloudinary URL
+    user.profilePhoto = req.file.path;
+    await user.save({ validateBeforeSave: false });
 
     res.json({
       success: true,
-      message: 'Photo uploaded successfully.',
-      filename: req.file.filename,
-      data: user,
+      message: 'Photo uploaded.',
+      filename: req.file.path,  // full URL now
+      data: user
     });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
