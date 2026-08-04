@@ -38,14 +38,14 @@ export const getFacultyReviewStats = (facultyId) => API.get(`/reviews/stats/${fa
 export const deleteReview = (id) => API.delete(`/reviews/${id}`);
 
 // Course APIs
-export const createCourse = (data) => API.post('/courses', data);
-export const getAllCourses = (params) => API.get('/courses', { params });
-export const getCourseById = (id) => API.get(`/courses/${id}`);
-export const updateCourse = (id, data) => API.put(`/courses/${id}`, data);
-export const assignFacultyToCourse = (id, facultyId) => API.post(`/courses/${id}/assign`, { facultyId });
-export const removeFacultyFromCourse = (id, facultyId) => API.delete(`/courses/${id}/assign/${facultyId}`);
-export const updateCourseStatus = (id, data) => API.patch(`/courses/${id}/status`, data);
-export const deleteCourse = (id) => API.delete(`/courses/${id}`);
+// export const createCourse = (data) => API.post('/courses', data);
+// export const getAllCourses = (params) => API.get('/courses', { params });
+// export const getCourseById = (id) => API.get(`/courses/${id}`);
+// export const updateCourse = (id, data) => API.put(`/courses/${id}`, data);
+// export const assignFacultyToCourse = (id, facultyId) => API.post(`/courses/${id}/assign`, { facultyId });
+// export const removeFacultyFromCourse = (id, facultyId) => API.delete(`/courses/${id}/assign/${facultyId}`);
+// export const updateCourseStatus = (id, data) => API.patch(`/courses/${id}/status`, data);
+// export const deleteCourse = (id) => API.delete(`/courses/${id}`);
 
 // Report APIs
 export const generateReport = (data) => API.post('/reports/generate', data);
