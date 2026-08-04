@@ -32,17 +32,17 @@ export default function Sidebar() {
           const list = res?.data?.data;
           if (Array.isArray(list)) {
             const me = list.find(f => f.email?.toLowerCase().trim() === user.email?.toLowerCase().trim());
-            if (me?.profilePhoto) setProfilePhoto(`https://facultyhub-backend-20qi.onrender.com/uploads/${me.profilePhoto}`);
+            if (me?.profilePhoto) setProfilePhoto(`${me.profilePhoto}`);
           }
         }).catch(() => {});
     } else if (user?.profilePhoto) {
-      setProfilePhoto(`https://facultyhub-backend-20qi.onrender.com/uploads/${user.profilePhoto}`);
+      setProfilePhoto(`${user.profilePhoto}`);
     }
   }, [isFaculty, user]);
 
   useEffect(() => {
     if (!isFaculty && user?.profilePhoto) {
-      setProfilePhoto(`https://facultyhub-backend-20qi.onrender.com/uploads/${user.profilePhoto}`);
+      setProfilePhoto(`${user.profilePhoto}`);
     }
   }, [user?.profilePhoto]);
 

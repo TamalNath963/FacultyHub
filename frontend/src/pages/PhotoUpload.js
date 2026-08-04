@@ -49,7 +49,7 @@ export default function PhotoUpload() {
     }
   };
 
-  const currentPhoto = faculty?.profilePhoto ? `https://facultyhub-backend-20qi.onrender.com/uploads/${faculty.profilePhoto}` : null;
+  const currentPhoto = faculty?.profilePhoto ? `${faculty.profilePhoto}` : null;
   const ini = faculty?.name?.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || '??';
 
   return (

@@ -99,7 +99,7 @@ export default function SearchFaculty() {
               {results.map(f => (
                 <div key={f._id} className="card" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                   {f.profilePhoto ? (
-                    <img src={`https://facultyhub-backend-20qi.onrender.com/uploads/${f.profilePhoto}`} alt={f.name}
+                    <img src={`${f.profilePhoto}`} alt={f.name}
                       style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
                   ) : (
                     <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'rgba(79,142,247,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '1rem', color: 'var(--accent)', flexShrink: 0 }}>

@@ -17,7 +17,7 @@ export default function AdminProfile() {
   const [activeTab, setActiveTab] = useState('profile');
   const [photoFile, setPhotoFile] = useState(null);
   const [photoPreview, setPhotoPreview] = useState(
-    user?.profilePhoto ? `https://facultyhub-backend-20qi.onrender.com/uploads/${user.profilePhoto}` : null
+    user?.profilePhoto ? `${user.profilePhoto}` : null
   );
   const [form, setForm] = useState({
     name: user?.name || '',
@@ -27,7 +27,7 @@ export default function AdminProfile() {
   const [showPw, setShowPw] = useState(false);
 
   useEffect(() => {
-    if (user?.profilePhoto) setPhotoPreview(`https://facultyhub-backend-20qi.onrender.com/uploads/${user.profilePhoto}`);
+    if (user?.profilePhoto) setPhotoPreview(`${user.profilePhoto}`);
   }, [user?.profilePhoto]);
 
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));

@@ -96,7 +96,7 @@ export default function FacultyDirectory() {
               onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border)'}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
                 {f.profilePhoto ? (
-                  <img src={`https://facultyhub-backend-20qi.onrender.com/uploads/${f.profilePhoto}`} alt={f.name}
+                  <img src={`${f.profilePhoto}`} alt={f.name}
                     style={{ width: 52, height: 52, borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--border)' }} />
                 ) : (
                   <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'rgba(79,142,247,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '1.1rem', color: 'var(--accent)', flexShrink: 0 }}>
@@ -154,7 +154,7 @@ export default function FacultyDirectory() {
                   <td style={{ padding: '10px 12px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       {f.profilePhoto ? (
-                        <img src={`https://facultyhub-backend-20qi.onrender.com/uploads/${f.profilePhoto}`} alt={f.name}
+                        <img src={`${f.profilePhoto}`} alt={f.name}
                           style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover' }} />
                       ) : (
                         <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'rgba(79,142,247,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '.7rem', fontWeight: 700, color: 'var(--accent)' }}>
