@@ -10,13 +10,16 @@
 [![React](https://img.shields.io/badge/React-18.x-61DAFB?style=flat-square&logo=react&logoColor=black)](https://reactjs.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-18.x-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Express](https://img.shields.io/badge/Express-4.18-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-7.x-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![MongoDB Atlas](https://img.shields.io/badge/MongoDB_Atlas-Cloud-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
 [![JWT](https://img.shields.io/badge/JWT-Auth-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)](https://jwt.io/)
+[![Cloudinary](https://img.shields.io/badge/Cloudinary-Image_Storage-3448C5?style=flat-square&logo=cloudinary&logoColor=white)](https://cloudinary.com/)
+[![Render](https://img.shields.io/badge/Backend-Render-46E3B7?style=flat-square&logo=render&logoColor=white)](https://render.com/)
+[![Vercel](https://img.shields.io/badge/Frontend-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 
 <br/>
 
-[🐛 Report Bug](https://github.com/TamalNath963/FacultyHub/issues) · [✨ Request Feature](https://github.com/TamalNath963/FacultyHub/issues) · [🍴 Fork Project](https://github.com/TamalNath963/FacultyHub/fork)
+**🔗 [Live Demo](https://faculty-hub-two.vercel.app/)** · [🐛 Report Bug](https://github.com/TamalNath963/FacultyHub/issues) · [✨ Request Feature](https://github.com/TamalNath963/FacultyHub/issues) · [🍴 Fork Project](https://github.com/TamalNath963/FacultyHub/fork)
 
 </div>
 
@@ -51,10 +54,12 @@
 ## 📋 Table of Contents
 
 - [Overview](#-overview)
+- [Live Deployment](#-live-deployment)
 - [Requirements & Features](#-requirements--features)
 - [Tech Stack](#-tech-stack)
 - [Project Structure](#-project-structure)
-- [How to Run the Project](#-how-to-run-the-project)
+- [How to Run the Project Locally](#-how-to-run-the-project-locally)
+- [Deploying Your Own Copy](#-deploying-your-own-copy)
 - [Role-Based Access](#-role-based-access)
 
 ---
@@ -73,6 +78,21 @@
 
 ---
 
+## 🚀 Live Deployment
+
+FacultyHub is fully deployed and live:
+
+| Layer | Service | URL |
+|-------|---------|-----|
+| 🌐 Frontend | Vercel | [faculty-hub-two.vercel.app](https://faculty-hub-two.vercel.app/) |
+| 🖥️ Backend API | Render | `https://facultyhub-backend-20qi.onrender.com/api` |
+| 🗄️ Database | MongoDB Atlas | Cloud-hosted cluster |
+| 🖼️ Image Storage | Cloudinary | Profile & faculty photos |
+
+> ⚠️ **Note:** The backend runs on Render's free tier, which spins down after periods of inactivity. The first request after idle time may take 30–60 seconds to wake up.
+
+---
+
 ## ✅ Requirements & Features
 
 ### 📌 Requirement 1 — Faculty Profile Management System
@@ -82,7 +102,7 @@
 | 1 | **Faculty profile creation** | Admin or faculty creates a profile with name, department, subjects taught, designation, phone |
 | 2 | **View faculty directory** | Browse all faculty in Grid view or Table view. Search by name, department, or subject |
 | 3 | **Update professional details** | Edit qualification (PhD/Masters), years of experience, designation at any time |
-| 4 | **Profile photo upload** | Drag & drop or browse to upload. Supports JPG, PNG, WebP up to 5MB |
+| 4 | **Profile photo upload** | Drag & drop or browse to upload, stored on Cloudinary. Supports JPG, PNG, WebP up to 5MB |
 | 5 | **Faculty status tracking** | Set status to Active 🟢, On Leave 🟡, or Retired ⚪ from the directory |
 
 ---
@@ -157,11 +177,11 @@ Student submits  →  Status: Pending  →  Admin approves  →  Status: Approve
 |-----------|--------------|
 | **Node.js** | JavaScript runtime that runs the server |
 | **Express.js** | Framework for building API routes |
-| **MongoDB** | Database — stores all users, faculty, reviews |
+| **MongoDB Atlas** | Cloud-hosted database — stores all users, faculty, reviews |
 | **Mongoose** | Makes MongoDB easier to work with in Node.js |
 | **JWT (jsonwebtoken)** | Issues login tokens — proves who the user is |
 | **bcryptjs** | Hashes passwords so they're never stored as plain text |
-| **Multer** | Handles photo/file uploads |
+| **Multer + Cloudinary** | Handles photo uploads and stores them permanently in the cloud (not on local disk) |
 | **dotenv** | Loads secret config from `.env` file |
 | **Nodemon** | Auto-restarts server when you save changes |
 | **Concurrently** | Runs frontend + backend together with one command |
@@ -175,6 +195,14 @@ Student submits  →  Status: Pending  →  Admin approves  →  Status: Approve
 | **React Hot Toast** | Shows success/error popup notifications |
 | **React Icons** | Icon library for the sidebar and buttons |
 | **CSS Variables** | Powers the dark theme design system |
+
+### Deployment & Infrastructure
+| Service | Role |
+|---------|------|
+| **Render** | Hosts the Express backend as a web service |
+| **Vercel** | Hosts the React frontend as a static site |
+| **MongoDB Atlas** | Cloud database cluster (replaces local MongoDB) |
+| **Cloudinary** | Cloud image storage for profile & faculty photos (survives redeploys, unlike local disk) |
 
 ---
 
@@ -253,17 +281,16 @@ Faculty Evaluation System/
 
 ---
 
-## 🚀 How to Run the Project
+## 🚀 How to Run the Project Locally
 
 ### Step 1 — Check Prerequisites
-
-Make sure these are installed on your computer:
 
 | Tool | Check if installed | Download link |
 |------|-------------------|---------------|
 | Node.js (v18+) | Run `node -v` in terminal | [nodejs.org](https://nodejs.org/) |
-| MongoDB | Run `mongod` or use Atlas | [mongodb.com](https://www.mongodb.com/try/download/community) |
 | Git | Run `git --version` | [git-scm.com](https://git-scm.com/) |
+
+> A local MongoDB install is optional — this project now runs on **MongoDB Atlas** (cloud), so you can use a free Atlas cluster instead of installing MongoDB locally.
 
 ---
 
@@ -308,30 +335,19 @@ Now open `backend/.env` and fill in your values:
 
 ```env
 PORT=5000
-MONGO_URI=mongodb://localhost:27017/faculty_system
+MONGO_URI=your_mongodb_atlas_connection_string
 JWT_SECRET=write_any_long_random_text_here_minimum_32_chars
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 ```
 
-**If you are using MongoDB Atlas (cloud database):**
-```env
-MONGO_URI=mongodb+srv://yourUsername:yourPassword@cluster0.xxxxx.mongodb.net/faculty_system
-```
+- **MongoDB Atlas**: Create a free cluster at [mongodb.com/cloud/atlas](https://www.mongodb.com/cloud/atlas), whitelist your IP, and copy the connection string.
+- **Cloudinary**: Create a free account at [cloudinary.com](https://cloudinary.com), grab your Cloud Name, API Key, and API Secret from the dashboard.
 
 ---
 
-### Step 5 — Start MongoDB
-
-**Option A — Local MongoDB:**
-```bash
-mongod
-```
-
-**Option B — MongoDB Atlas:**
-No extra step needed. Just make sure your Atlas `MONGO_URI` is in the `.env` file.
-
----
-
-### Step 6 — Run the Project
+### Step 5 — Run the Project
 
 Go back to the **root folder** and run:
 
@@ -346,7 +362,7 @@ npm run both
 
 ---
 
-### Step 7 — Create Your First Account
+### Step 6 — Create Your First Account
 
 1. Go to `http://localhost:3000`
 2. Click **"Create Account"**
@@ -359,15 +375,40 @@ npm run both
 
 ---
 
+## ☁️ Deploying Your Own Copy
+
+This project is set up to deploy as two separate services:
+
+### Backend → Render
+1. Create a **Web Service** on [Render](https://render.com), connect this GitHub repo
+2. **Root Directory**: `backend`
+3. **Build Command**: `npm install`
+4. **Start Command**: `node server.js`
+5. Add environment variables: `MONGO_URI`, `JWT_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
+6. In MongoDB Atlas → **Network Access**, allow `0.0.0.0/0` since Render uses dynamic IPs
+
+### Frontend → Vercel
+1. Create a new project on [Vercel](https://vercel.com), import this GitHub repo
+2. **Root Directory**: `frontend`
+3. **Framework Preset**: Create React App
+4. **Build Command**: `npm run build`
+5. **Output Directory**: `build`
+6. Add environment variable `CI=false` (prevents ESLint warnings from failing the build)
+7. Update `frontend/src/utils/api.js` with your deployed Render backend URL
+
+---
+
 ### Common Issues & Fixes
 
 | Problem | Fix |
 |---------|-----|
 | `EADDRINUSE: port 5000` | Run `npx kill-port 5000` then start again |
-| `MongoDB connection failed` | Make sure MongoDB is running (`mongod`) or check your Atlas URI |
+| `querySrv ECONNREFUSED` (MongoDB Atlas) | DNS SRV lookup issue — add `dns.setServers(['8.8.8.8','1.1.1.1'])` at the top of `server.js` |
+| `MongoDB connection failed` | Double-check your Atlas `MONGO_URI`, database user password, and IP whitelist |
 | `Cannot find module` | Run `npm install` inside the folder showing the error |
 | Blank white screen | Check browser console (F12) for errors |
-| Photos not showing | Make sure backend is running — photos are served from the backend |
+| Photos not showing | Confirm `CLOUDINARY_*` env vars are set correctly and `profilePhoto` is used directly as the image `src` (it's already a full URL) |
+| CRA build fails on Vercel with ESLint warnings | Add `CI=false` as an environment variable in your Vercel project settings |
 
 ---
 
@@ -398,12 +439,12 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 **🎓 FacultyHub — Built with the MERN Stack**
 
-MongoDB • Express.js • React • Node.js
+MongoDB Atlas • Express.js • React • Node.js • Cloudinary • Render • Vercel
 
 <br/>
 
 ⭐ **Star this repo if you found it helpful!** ⭐
 
-[🐛 Report Bug](https://github.com/TamalNath963/FacultyHub/issues) · [🍴 Fork Project](https://github.com/TamalNath963/FacultyHub/fork)
+[🔗 Live Demo](https://faculty-hub-two.vercel.app/) · [🐛 Report Bug](https://github.com/TamalNath963/FacultyHub/issues) · [🍴 Fork Project](https://github.com/TamalNath963/FacultyHub/fork)
 
 </div>
